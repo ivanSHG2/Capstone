@@ -1,0 +1,576 @@
+version: 1
+
+changes:
+  - id: KC-BE-03-5-initial-contracts
+    status: approved
+    breaking: false
+    surfaces:
+      - api-v1
+      - internal-v1
+    description: >
+      Publicación inicial de los contratos OpenAPI versionados del Portal,
+      Testing y CodeMapping.
+    consumer_approval:
+      portal: pending
+      testing: pending
+      codemapping: pending
+    approved_by: []
+  - id: KC-CM-07-3-api-curacion
+    status: proposed
+    breaking: false
+    surfaces:
+      - api-v1
+    description: >
+      Alta de la API de curación de CodeMapping: GET /codemapping/curation,
+      GET /codemapping/curation/selectores, GET /codemapping/curation/{item_id} y
+      POST /codemapping/curation/{item_id}/decision. Cambio aditivo (solo endpoints nuevos);
+      no modifica los existentes. El texto del LLM sale saneado y la UI debe pintarlo como texto.
+    consumer_approval:
+      portal: pending
+      testing: pending
+      codemapping: pending
+    approved_by: []
+  - id: KC-PT-05-5-selectores-portal-v1
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Congelación de los selectores data-testid del portal (vista.zona.elemento) en
+      contratos/selectores-portal-v1.json: 197 selectores en 15 vistas, con tipo, acción,
+      descripción y condición. La matriz de interacción legible está en
+      kallicode-portal/docs/matriz-interaccion.md. Desde v1, renombrar o quitar un selector
+      es breaking y requiere la aprobación de Testing; agregar no lo es.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-06-1-selectores-bandeja-notificaciones
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Bandeja de notificaciones: agrega layout.cabecera.campana y la vista
+      bandeja-notificaciones (panel, leer-todas y por notificación item, abrir, alternar y
+      vacio). layout.cabecera.notificaciones se mantiene: ahora es el contador dentro de la
+      campana. Solo agrega selectores (204 en 16 vistas).
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-06-7-modal-firma-gates
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Modal de firma de gates: agrega detalle-ticket.firma.* (dialogo, resumen, cancelar,
+      confirmar, resultado, sello, aviso-cuota y cerrar). Ningún selector cambia de nombre,
+      pero sí el flujo: detalle-ticket.gate.aprobar y pedir-cambios ahora abren el modal y la
+      decisión se envía con detalle-ticket.firma.confirmar. Las pruebas de Testing que firmaban
+      con un solo clic necesitan ese paso extra. 212 selectores en 16 vistas.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-05-2-galeria-evidencia
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Galería de evidencia QA en la pestaña Evidencia del detalle: agrega
+      detalle-ticket.evidencia.* (galeria, galeria-vacia, item, miniatura, ver-video, descargar,
+      no-disponible y renovando) y el diálogo del video detalle-ticket.video.* (dialogo,
+      reproductor, descargar y cerrar). Solo agrega selectores: 224 en 16 vistas. El portal
+      espera download_url y expira_en en cada elemento de matriz[].evidencias de
+      GET /api/v1/tickets/{numero}/evidence; mientras el backend no los envíe (KC-BE-08-5),
+      cada evidencia aparece con detalle-ticket.evidencia.no-disponible.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-06-4-cadena-firmas
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Cadena de firmas en el detalle del ticket: agrega detalle-ticket.firmas.* (cadena, gate,
+      estado, sello y expediente). Solo agrega selectores: 229 en 16 vistas. Consume
+      GET /api/v1/tickets/{numero}/gates con la forma de gates.estado_gates; el contrato api-v1
+      declara esa respuesta como objeto libre, así que el portal la valida con
+      CadenaFirmasEsquema.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-06-5-errores-por-campo-y-cancelacion
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Errores por campo en Nuevo ticket y Nueva funcionalidad (nuevo-ticket.errores.*,
+      nueva-funcionalidad.errores.* y nueva-funcionalidad.criterios.error) y modal de
+      cancelación (detalle-ticket.cancelacion.*: dialogo, motivo, error, volver y confirmar).
+      Ningún selector cambia de nombre, pero sí dos flujos: detalle-ticket.acciones.cancelar
+      ahora abre el modal en vez del prompt() del navegador, así que las pruebas que aceptaban
+      el diálogo nativo deben escribir en detalle-ticket.cancelacion.motivo y pulsar
+      detalle-ticket.cancelacion.confirmar; y los formularios ya no usan la validación
+      nativa del navegador (noValidate): un campo inválido se marca con aria-invalid y su
+      mensaje. 242 selectores en 16 vistas.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-06-6-que-pasa-despues-y-vista-previa
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Alta de trabajo: panel «¿Qué pasa después de enviar?» en Nuevo ticket y Nueva
+      funcionalidad (<vista>.que-pasa.panel y .paso) y vista previa de la spec en Nueva
+      funcionalidad (nueva-funcionalidad.vista-previa.*: panel, vacio, nombre, objetivo y
+      criterio). Solo agrega selectores: 251 en 16 vistas.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-BE-06-3-codigos-gates
+    status: proposed
+    breaking: false
+    surfaces:
+      - api-v1
+      - internal-v1
+    description: >
+      Registra en CATALOGO_ERRORES los códigos del flujo de gates que ya se usaban sin estar
+      registrados (y por eso respondían 500): PRECONDICION_GATE (409), ALTERNATIVA_REQUERIDA
+      (422), FALLOS_SIN_ACEPTAR (422), MAX_ITERACIONES (409) y GATE_REQUERIDO (409). Solo
+      agrega valores al enum de ErrorEnvelope.codigo. Además, pedir cambios con devolver_a en
+      el Gate 1 o 2 ahora responde 422 VALIDACION_ENTRADA (devolver_a solo aplica al Gate 3), y
+      decidir un gate cuyo job ya no está en ese gate (p. ej. escalado) responde 409
+      GATE_NO_ACTIVO.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-06-2-visualizadores
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Gestión de visualizadores en el detalle del ticket: agrega
+      detalle-ticket.visualizadores.* (item, quitar, seguir, dejar-de-seguir, agregar,
+      buscador, buscar, resultado, sin-resultados y limite). detalle-ticket.visualizadores.lista
+      se mantiene (ahora es una lista con nombres). Solo agrega selectores: 261 en 16 vistas.
+      Consume POST /tickets/{numero}/watchers, DELETE /tickets/{numero}/watchers/{user_id} y
+      GET /users?estado=activo.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-06-3-metadatos-ticket
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Metadatos del detalle del ticket: agrega detalle-ticket.cabecera.origen y
+      detalle-ticket.resumen.impacto-* (pendiente, radio, riesgo y modulos). Solo agrega
+      selectores: 266 en 16 vistas. La ETA (detalle.estimacion) queda fuera: el backend
+      siempre la envía en null y ningún ticket la calcula.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-07-1-asistente-onboarding
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Asistente de alta de 5 pasos en la vista nueva onboarding (/onboarding, owner y admin):
+      agrega onboarding.* (vista, progreso, pasos, panel, navegacion y resumen) y
+      layout.nav.onboarding. El paso actual va en la URL (?paso=1…5); sin paso, retoma en el
+      primer paso obligatorio sin hacer. La vista conexiones no cambia. Solo agrega
+      selectores: 281 en 17 vistas.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-07-2-conexiones-asistente
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      CRUD de conexiones en los pasos 1 (repositorio) y 2 (herramientas) del asistente: agrega
+      onboarding.categorias.*, onboarding.formulario.* (abrir, proveedor, nombre, un campo por
+      clave del proveedor, error, cancelar, enviar, exito y webhook), onboarding.conexiones.*
+      (probar, resultado, renombrar, nombre, guardar y eliminar) y onboarding.eliminacion.*
+      (dialogo, cancelar y confirmar). onboarding.panel.configurar ya no aparece en los pasos 1
+      y 2. Ningún selector cambia de nombre: 313 en 17 vistas.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-07-3-mapa-ramas
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Edición del mapa de ramas en el paso 3 del asistente (PUT /connections/branch-map): agrega
+      onboarding.ramas.* (feature, staging, produccion, error, guardar y exito).
+      onboarding.panel.configurar ya no aparece en el paso 3. Ningún selector cambia de nombre:
+      319 en 17 vistas.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-07-5-activacion-fabrica
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+      - api-v1
+      - internal-v1
+    description: >
+      Paso 5 del asistente: avance del grafo y encendido de la fábrica con confirmación. Agrega
+      onboarding.grafo.* (barra y detalle), onboarding.activacion.* (pendientes, ir, encender,
+      solo-owner, resultado y tablero) y onboarding.encendido.* (dialogo, cancelar y
+      confirmar); onboarding.panel.configurar solo queda en el paso 4. Ningún selector cambia de
+      nombre: 330 en 17 vistas. Además registra en CATALOGO_ERRORES tres códigos del
+      asistente que se usaban sin registrar (y por eso respondían 500): ONBOARDING_INCOMPLETO
+      (409), JOBS_ACTIVOS (409) y CONEXION_EN_USO (409). Solo agrega valores al enum de
+      ErrorEnvelope.codigo.
+    consumer_approval:
+      portal: approved
+      backend: pending
+      testing: pending
+    approved_by: []
+  - id: KC-PT-07-4-boveda-credenciales
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+      - api-v1
+    description: >
+      Rotación de credenciales en el asistente con el mismo formulario de bóveda del alta:
+      agrega onboarding.conexiones.rotar y onboarding.formulario.mostrar (mostrar u ocultar un
+      secreto); los demás onboarding.formulario.* también aparecen al rotar. Ningún selector
+      cambia de nombre: 332 en 17 vistas. En el backend, PATCH /connections/{id} ya no
+      copia las credenciales en texto plano a una columna inexistente (toda rotación respondía
+      500): solo van a la bóveda, y se guardan después de probarlas. Además, renombrar ya no
+      marca la conexión como conectada sin probarla, y cambiar la config la vuelve a probar con
+      las credenciales guardadas. Los errores son los de siempre (CREDENCIALES_INVALIDAS o
+      PERMISOS_EXCESIVOS, 400); solo cambia la descripción del endpoint.
+    consumer_approval:
+      portal: approved
+      backend: pending
+      testing: pending
+    approved_by: []
+  - id: fix-e4-verificadores-conexiones
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Alinea el asistente con los verificadores reales de KC-BE-07-1, que rechazaban todo lo que
+      mandaba el portal. En el backend, los verificadores también leen repo_url (GitHub, GitHub
+      Actions, GitLab; con servidor propio el token va a la API de ese servidor), y puerto, base
+      y db_url (PostgreSQL); github_issues y gitlab_ci usan el verificador de GitHub y de GitLab.
+      En el portal, onboarding.formulario.proveedor muestra deshabilitados como «(próximamente)»
+      los proveedores sin verificador (bitbucket, corestream_repo, kallicode_help, corestream,
+      jenkins, mysql, sqlserver, oracle), y viene elegido el primero disponible. Ningún selector
+      cambia de nombre: 332 en 17 vistas. Para Testing: onboarding_flow.spec.ts
+      elige kallicode_help, que un usuario ya no puede elegir; conviene usar jira.
+    consumer_approval:
+      portal: approved
+      backend: pending
+      testing: pending
+    approved_by: []
+  - id: KC-CM-08-3-cm-consulta-v1
+    status: proposed
+    breaking: false
+    surfaces:
+      - cm-consulta-v1
+    description: >
+      Alta del contrato cm-consulta-v1 (contratos/cm-consulta-v1.schema.json): resolución de
+      {{nuggets}}, {{module_conventions}} y {{nuggets_for_file}} para las plantillas del pipeline.
+      Fuente única en kallicode_core.cm_consulta (modelos ConsultaNuggetsIn/ConsultaNuggetsOut y
+      resolver_nuggets async para Backend). Solo nuggets aprobados del tenant de la sesión, orden
+      determinista y recorte por reglas enteras al presupuesto. Cambio aditivo. Además, en api-v1,
+      POST /codemapping/curation/{item_id}/decision resuelve los elementos tipo nugget con
+      cm.resolver_nugget (misma forma de petición y respuesta).
+    consumer_approval:
+      backend: pending
+      codemapping: approved
+    approved_by: []
+  - id: KC-CM-09-2-cm-incidentes-v1
+    status: proposed
+    breaking: false
+    surfaces:
+      - cm-incidentes-v1
+    description: >
+      Alta del contrato cm-incidentes-v1 (contratos/cm-incidentes-v1.schema.json): memoria de
+      incidentes del cliente y resolución de {{incidents}} para las plantillas del pipeline.
+      Fuente única en kallicode_core.cm_incidentes (RegistroIncidenteIn/Out, ConsultaIncidentesIn/
+      Out y resolver_incidentes async para Backend). Registro idempotente por ticket desde el
+      expediente (kallicode_codemapping.incidentes.registrar_desde_expediente, punto de entrada de
+      KC-BE-09-4). Solo incidentes del tenant de la sesión enlazados a nodos a <= 2 saltos del área;
+      orden por distancia, similitud, recencia e id; recorte por incidentes enteros; "" si no hay.
+      Cambio aditivo (migración 047: columnas nuevas con default, cm.incident_nodes y
+      vec.incident_embeddings).
+    consumer_approval:
+      backend: pending
+      codemapping: approved
+    approved_by: []
+  - id: KC-CM-09-4-cm-grafo-v1
+    status: proposed
+    breaking: false
+    contrato_version: "1.0.0"
+    surfaces:
+      - cm-grafo-v1
+    description: >
+      Congelación del contrato v1 de la API de consulta del grafo (contratos/cm-grafo-v1.json,
+      fuente única kallicode_core.cm_grafo): 10 operaciones del protocolo ConsultaGrafo
+      (resolver_nodos, semillas, impacto, dependencias, subgrafo, vecinos, dependencias_ocultas,
+      buscar_hibrido, resolver_nuggets, resolver_incidentes) con entrada y salida en JSON Schema
+      (additionalProperties: false), presupuesto de latencia p95 por operación verificado en el CI
+      y política de versionado (SemVer, historial inmutable en contratos/historial/cm-grafo-v1/) y
+      de convivencia de al menos un sprint entre versiones mayores. Congela por primera vez
+      cm-impacto-v1 y cm-busqueda-v1; reutiliza sin cambios cm-consulta-v1 y cm-incidentes-v1.
+      Doble de prueba: kallicode_core.cm_grafo_doble.ConsultaGrafoDoble (misma semántica que
+      PostgreSQL, verificada en el CI). Cliente real:
+      kallicode_codemapping.consulta_grafo.ConsultaGrafoPostgres. Fuera de v1: inventario de
+      interfaz (previsto como operación nueva compatible en v1.1).
+    consumer_approval:
+      backend: pending
+      testing: pending
+      codemapping: approved
+    approved_by: []
+  - id: KC-CM-09-3-ingesta-stats-uses-table
+    status: proposed
+    breaking: false
+    contrato_version: "1.1.0"
+    surfaces:
+      - ingesta-stats-v1
+    description: >
+      ingesta-stats-v1 pasa a 1.1.0 (contratos/ingesta-stats-v1.schema.json): campo opcional
+      fase_3.uses_table con las aristas USES_TABLE (archivo -> tabla confirmada por el esquema),
+      los accesos a datos detectados y resueltos, la cobertura (resueltos / detectados, null si no
+      hay accesos) y el desglose por detector (sql, prisma, typeorm, sqlalchemy, jpa). Cambio
+      aditivo: los snapshots anteriores siguen validando. Lo escribe build_graph en el checkpoint
+      de la fase 3 (kallicode_codemapping.extract_sql.detectar_uso_tablas).
+    consumer_approval:
+      backend: pending
+      portal: pending
+      codemapping: approved
+    approved_by: []
+  - id: KC-CM-10-6-cm-escalacion-v1
+    status: proposed
+    breaking: false
+    surfaces:
+      - cm-escalacion-v1
+    description: >
+      Alta del contrato cm-escalacion-v1 (contratos/cm-escalacion-v1.schema.json): el worker de
+      ingesta de CodeMapping pide a Backend abrir una escalación humana ante un bloqueo
+      irrecuperable (credenciales vencidas, repositorio corrupto, tiers del LLM agotados o
+      reintentos agotados). POST /internal/v1/codemapping/escalations con JWT de servicio
+      svc=ingesta, Idempotency-Key cm-esc:<tenant>:<repo_id>:<commit_sha>:<motivo> y X-Trace-Id;
+      201 abierta, 200 ya abierta. El cuerpo lleva paso, tier, lote, entrada_ref
+      (<repo_id>@<commit_sha>), trace_id y diagnóstico acotado, nunca código del cliente ni
+      credenciales. Fuente única en kallicode_core.cm_escalacion; cliente en
+      kallicode_codemapping.escalacion. Pendiente en Backend (KC-BE-10-4): el endpoint y el
+      almacenamiento, porque core.escalations exige un job_id de core.jobs y su CHECK de motivo
+      no admite los motivos de ingesta.
+    consumer_approval:
+      backend: pending
+      codemapping: approved
+    approved_by: []
+  - id: KC-CM-11-5-api-consulta-grafo
+    status: proposed
+    breaking: false
+    surfaces:
+      - internal-v1
+    description: >
+      Alta de la capa de consulta de CodeMapping en la API interna: POST
+      /internal/v1/codemapping/grafo/{resolver-nodos, semillas, impacto, dependencias, subgrafo,
+      vecinos, dependencias-ocultas, busqueda, nuggets, incidentes}, una ruta por operación de
+      cm-grafo-v1 (kallicode_core.cm_grafo.OPERACIONES), con sus mismos modelos de entrada y salida
+      y el JWT de servicio de la API interna. Cambio aditivo (solo endpoints nuevos). Además, en las
+      dos superficies, una caída de PostgreSQL responde 503 DEPENDENCIA_NO_DISPONIBLE con
+      detalle.servicio = "base de datos" y cabecera Retry-After, en lugar de un 500 sin catalogar;
+      el código ya estaba en el catálogo de errores.
+    consumer_approval:
+      backend: pending
+      testing: pending
+      codemapping: approved
+    approved_by: []
+  - id: KC-PT-08-5-filtros-auditoria
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      El explorador de auditoría guarda sus filtros en la URL (cierra PT-F16): ?q, ?actor,
+      ?ticket, ?etapa, ?desde, ?hasta (AAAA-MM-DD, días completos en la zona del navegador) y
+      ?orden, además de ?page; cambiar un filtro vuelve a la página 1. Agrega
+      auditoria.filtros.ticket, .etapa, .desde, .hasta, .orden, .limpiar, .error y
+      auditoria.lista.vacio. Ningún selector cambia de nombre: 340 en 17 vistas.
+      Usa los parámetros que GET /audit/events ya aceptaba (ticket_id, etapa, desde, hasta,
+      sort); un rango de más de 92 días se avisa en el portal y no se consulta.
+    consumer_approval:
+      portal: approved
+      backend: pending
+      testing: pending
+    approved_by: []
+  - id: KC-PT-08-3-exportaciones-auditoria
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+      - api-v1
+    description: >
+      Exportaciones de auditoría desde el portal: CSV con los filtros del explorador y, en el
+      expediente, PDF del ticket y CSV de sus eventos, con sondeo del estado y descarga.
+      Agrega auditoria.exportacion.csv/.estado/.descargar y expediente.exportacion.pdf/.csv/
+      .estado/.descargar; 347 selectores en 17 vistas, sin renombres. En la API,
+      POST /audit/exports: filtros pasa de un objeto libre a FiltrosExport (actor_tipo, etapa,
+      desde, hasta, q; otra clave o hasta < desde → 422 VALIDACION_ENTRADA), y ticket_id es el
+      número del ticket (KC-1042; uno inexistente → 404 RECURSO_NO_ENCONTRADO). Antes el número
+      rompía la FK (500) y con el id interno el worker no encontraba eventos. EXPORTS_CONCURRENTES
+      queda en el catálogo (antes la 4.ª exportación simultánea respondía 500). El worker
+      respeta los filtros y genera un PDF real del expediente (reportlab) en vez de un JSON.
+    consumer_approval:
+      portal: approved
+      backend: pending
+      testing: pending
+    approved_by: []
+  - id: KC-PT-08-4-verificador-integridad
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Verificador visual de los sellos del tramo del ticket en el expediente (sobre KC-BE-08-2):
+      estado, eventos verificados con el rango del tramo, alcance (solo el ticket, no la cadena
+      del tenant) y, si hay un sello alterado, el primero; en la lista de eventos cada uno lleva
+      data-sello (confirmado, alterado o sin-confirmar). owner, admin y architect pueden volver
+      a verificar con GET /audit/integrity?ticket_id. Agrega expediente.integridad.tramo/.roto/
+      .verificar/.resultado; expediente.integridad.estado puede decir «sin eventos que
+      verificar». 351 selectores en 17 vistas, sin renombres. Sin cambios en la API: el portal
+      consume ExpedienteIntegridadOut e IntegridadOut tal como los publica api-v1.
+    consumer_approval:
+      portal: approved
+      backend: pending
+      testing: pending
+    approved_by: []
+  - id: KC-PT-08-2-panel-pasos-llm
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Panel de inspección de pasos LLM en el expediente (sobre KC-BE-08-4): plantilla y versión,
+      modelo y tier, confianza, validación, reintentos, tokens y duración (GET
+      /audit/steps/{step_id}), y la entrada y la salida del modelo leídas de sus URLs firmadas
+      de Blob y mostradas como JSON, con el enlace para abrirlas aparte. Para la vista previa
+      el almacenamiento debe permitir CORS (GET) al dominio del portal; sin eso el panel lo
+      dice y deja el enlace. Agrega expediente.pasos.inspeccionar y expediente.paso.panel/.datos/
+      .entrada/.salida/.abrir-entrada/.abrir-salida/.cerrar; 359 selectores en 17 vistas, sin
+      renombres. Sin cambios en la API.
+    consumer_approval:
+      portal: approved
+      backend: pending
+      testing: pending
+    approved_by: []
+  - id: KC-BE-08-5-evidencia-por-criterio
+    status: proposed
+    breaking: true
+    surfaces:
+      - internal-v1
+      - api-v1
+    description: >
+      Evidencia de QA inmutable y trazada por criterio. En POST /internal/v1/tickets/{numero}/
+      evidence cada evidencia pasa a ser {tipo, blob_ref, sha256}, como la sella
+      kallicode_testing.evidence_sealer: tipo en screenshot|video|trace|log|report, blob_ref
+      canónico evidence/{tenant_id}/{job_id}/{criterio_id}/{archivo} (del tenant del token, de un
+      job del ticket y del criterio de su fila; sin subcarpetas ni «..») y sha256 en hex. Una
+      ruta ya registrada no puede volver con otro hash. Errores nuevos: EVIDENCIA_FUERA_DE_ALCANCE
+      (422) y EVIDENCIA_ALTERADA (409). Rompe el cliente actual de Testing
+      (internal_api_client manda url en vez de blob_ref, y hoy ya recibía 422 por extra=forbid).
+      Los eventos qa_corrida y qa_escalado suman total_evidencias y evidencias_sha256 (huella de
+      la evidencia sellada en la cadena). En GET /api/v1/tickets/{numero}/evidence cada evidencia
+      trae download_url firmada (10 min) y expira_en, que el portal ya esperaba (KC-PT-05-2).
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-08-1-visor-diffs
+    status: proposed
+    breaking: false
+    surfaces:
+      - api-v1
+      - selectores-portal-v1
+    description: >
+      Visor de diffs unificados por archivo en el expediente. En la API (aditivo): cada elemento
+      de ExpedienteOut.cambios (KC-BE-08-6) suma diff (texto del diff unificado que el servidor
+      ya leía de la traza build.diff) y diff_truncado (true si supera 200.000 caracteres y se
+      entrega cortado; hash_sha256 sigue siendo el del diff completo). El portal muestra cada
+      archivo con sus líneas agregadas y eliminadas, el racional, el PR y el diff numerado, y
+      recalcula el SHA-256 en el navegador para compararlo con hash_sha256. Agrega
+      expediente.cambios.archivo/.pr/.verificacion/.diff; 363 selectores en 17 vistas, sin
+      renombres.
+    consumer_approval:
+      portal: approved
+      backend: pending
+      testing: pending
+    approved_by: []
+  - id: KC-PT-09-4-estados-vacios-esqueletos
+    status: proposed
+    breaking: false
+    surfaces:
+      - selectores-portal-v1
+    description: >
+      Estados vacíos y esqueletos de carga comunes en las 9 vistas de lista (tickets,
+      aprobaciones, auditoría, conexiones, consumo por ticket, tablero, modelos IA, bandeja de
+      notificaciones y actividad del ticket). comun.carga.indicador sigue siendo el indicador de
+      carga (role=status, «Cargando…»), ahora con la silueta de la lista y uno por vista; en
+      aprobaciones, consumo, modelos IA, tablero y conexiones la vista muestra su título mientras
+      carga, pero vista.raiz sigue apareciendo recién con los datos. Los .vacio existentes
+      conservan testid y tipo (cambia su texto). Agrega consumo.tickets.vacio,
+      modelos-ia.asignaciones.vacio, tablero.kanban.vacio y detalle-ticket.actividad.vacio;
+      367 selectores en 17 vistas, sin renombres.
+    consumer_approval:
+      portal: approved
+      testing: pending
+    approved_by: []
+  - id: KC-PT-09-2-tiempo-e2e-consumo
+    status: proposed
+    breaking: false
+    surfaces:
+      - api-v1
+      - selectores-portal-v1
+    description: >
+      Tiempo e2e de fábrica en el consumo (§15.1–15.2). GET /usage/by-ticket suma tiempo_e2e_s
+      por ticket (segundos desde la creación hasta cerrado_en, o hasta ahora si sigue en curso;
+      el diseño lo mostraba como texto «2h41m», va en segundos para que el portal lo formatee en
+      el idioma del usuario) y acepta sort=tiempo_e2e / -tiempo_e2e. Además, `sort` en la
+      respuesta devuelve el campo de la API (antes la expresión SQL «max(t.actualizado_en)») y
+      `total` cuenta con la misma condición que la lista (antes, todo el tenant). GET
+      /usage/summary suma tiempo_e2e {mediana_s, cerrados}: mediana de los tickets que llegaron
+      a producción en el ciclo. El portal muestra el KPI «Tiempo de fábrica», la columna
+      «Tiempo e2e» y ordena por LOC, tokens o tiempo (?orden= en la URL). Agrega
+      consumo.kpis.tiempo-e2e y consumo.tickets.orden-loc/-tokens/-tiempo; 371 selectores en
+      17 vistas, sin renombres.
+    consumer_approval:
+      portal: approved
+      backend: pending
+      testing: pending
+    approved_by: []

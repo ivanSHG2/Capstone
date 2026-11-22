@@ -1,0 +1,2722 @@
+{
+  "$comment": "Contrato de selectores data-testid del portal (KC-PT-05-5). Se mantiene a mano junto con el código; el test kallicode-portal/src/selectores.test.ts falla si se desalinea. Cambios: ver la sección «Reglas de cambio» de kallicode-portal/docs/matriz-interaccion.md.",
+  "version": 1,
+  "convencion": "vista.zona.elemento",
+  "formato": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*){2}$",
+  "tipos": [
+    "button",
+    "input",
+    "table",
+    "card",
+    "link",
+    "modal"
+  ],
+  "acciones": [
+    "click",
+    "escribir",
+    "seleccionar",
+    "subir",
+    "soltar",
+    "verificar"
+  ],
+  "vistas": [
+    {
+      "vista": "layout",
+      "ruta": "*",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver",
+        "member",
+        "viewer"
+      ],
+      "descripcion": "Header y navegación presentes en todas las vistas con sesión.",
+      "selectores": [
+        {
+          "testid": "layout.cabecera.idioma",
+          "tipo": "input",
+          "accion": "seleccionar",
+          "descripcion": "Selector de idioma (es, en, pt): cambia todos los textos."
+        },
+        {
+          "testid": "layout.cabecera.tema",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Alterna tema claro y oscuro; se recuerda al recargar."
+        },
+        {
+          "testid": "layout.cabecera.campana",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Campana: abre y cierra la bandeja de notificaciones (aria-expanded). Su nombre accesible incluye cuántas hay sin leer.",
+          "condicion": "si la suscripción no está suspendida"
+        },
+        {
+          "testid": "layout.cabecera.notificaciones",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contador de notificaciones sin leer, dentro de layout.cabecera.campana.",
+          "condicion": "solo si hay sin leer y la suscripción no está suspendida"
+        },
+        {
+          "testid": "layout.cabecera.avatar",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Iniciales del usuario; el nombre completo va en el atributo title."
+        },
+        {
+          "testid": "layout.cabecera.salir",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cierra la sesión y vuelve a /login."
+        },
+        {
+          "testid": "layout.nav.tablero",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre el Tablero (/).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.nav.tickets",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre Tickets (/tickets).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.nav.nuevo-ticket",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre Nuevo ticket (/nuevo-ticket).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.nav.nueva-funcionalidad",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre Nueva funcionalidad (/nueva-funcionalidad).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.nav.aprobaciones",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre Aprobaciones (/aprobaciones).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.nav.pendientes",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Cantidad de gates pendientes junto a Aprobaciones.",
+          "condicion": "si hay gates pendientes"
+        },
+        {
+          "testid": "layout.nav.auditoria",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre Auditoría (/auditoria).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.nav.onboarding",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Enlace al asistente de alta (/onboarding).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.nav.conexiones",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre Conexiones (/conexiones).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.nav.modelos-ia",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre Modelos IA (/modelos).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.nav.consumo",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre Consumo y plan (/consumo).",
+          "condicion": "si el rol tiene acceso a la ruta"
+        },
+        {
+          "testid": "layout.avisos.suscripcion",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso de suscripción suspendida: solo queda disponible Consumo y plan.",
+          "condicion": "suscripción suspendida"
+        },
+        {
+          "testid": "layout.avisos.acceso",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso de redirección: el rol no tiene acceso a la ruta pedida.",
+          "condicion": "después de una redirección por rol, hasta la siguiente navegación"
+        }
+      ]
+    },
+    {
+      "vista": "bandeja-notificaciones",
+      "ruta": "*",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver",
+        "member",
+        "viewer"
+      ],
+      "descripcion": "Bandeja desplegable de notificaciones (KC-PT-06-1). Se abre con layout.cabecera.campana y se cierra con Escape, con un clic afuera o al abrir una notificación.",
+      "selectores": [
+        {
+          "testid": "bandeja-notificaciones.panel.contenedor",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Panel de la bandeja con las 20 notificaciones más recientes.",
+          "condicion": "con la bandeja abierta"
+        },
+        {
+          "testid": "bandeja-notificaciones.cabecera.leer-todas",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Marca todas las notificaciones como leídas; el contador de la campana vuelve a 0.",
+          "condicion": "deshabilitado si no hay notificaciones sin leer"
+        },
+        {
+          "testid": "bandeja-notificaciones.lista.item",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Notificación: ícono por tipo, título, cuerpo, fecha y la etiqueta «Nueva» si no está leída (clase no-leida).",
+          "repetido": true
+        },
+        {
+          "testid": "bandeja-notificaciones.lista.abrir",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre el ticket de la notificación, la marca como leída y cierra la bandeja.",
+          "condicion": "si el backend envía ticket_numero",
+          "repetido": true
+        },
+        {
+          "testid": "bandeja-notificaciones.lista.alternar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Marca la notificación como leída o como no leída (aria-label con el título).",
+          "repetido": true
+        },
+        {
+          "testid": "bandeja-notificaciones.lista.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "«No tienes notificaciones.» Componente <EstadoVacio> (KC-PT-09-4): título y explicación.",
+          "condicion": "si no hay notificaciones"
+        }
+      ]
+    },
+    {
+      "vista": "comun",
+      "ruta": "*",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver",
+        "member",
+        "viewer"
+      ],
+      "descripcion": "Componentes compartidos que aparecen dentro de cualquier vista. Buscarlos dentro de <vista>.vista.raiz.",
+      "selectores": [
+        {
+          "testid": "comun.error.caja",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Error del backend o de red: código, mensaje traducido y trace_id."
+        },
+        {
+          "testid": "comun.carga.indicador",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Indicador de carga (role=status, «Cargando…»). En las listas es el esqueleto de lo que va a aparecer (tabla, lista o tarjetas): el texto queda solo para lectores de pantalla (KC-PT-09-4). Uno por vista."
+        }
+      ]
+    },
+    {
+      "vista": "error",
+      "ruta": "*",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver",
+        "member",
+        "viewer"
+      ],
+      "descripcion": "Pantallas de recuperación cuando falla el render (LimiteError).",
+      "selectores": [
+        {
+          "testid": "error.ruta.pantalla",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Recuperación de una vista que falló; el header y la navegación siguen visibles.",
+          "condicion": "error de render en una vista"
+        },
+        {
+          "testid": "error.ruta.reintentar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Vuelve a intentar mostrar la vista."
+        },
+        {
+          "testid": "error.ruta.inicio",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Va al inicio (/)."
+        },
+        {
+          "testid": "error.raiz.pantalla",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Recuperación a pantalla completa.",
+          "condicion": "error de render fuera de las vistas"
+        },
+        {
+          "testid": "error.raiz.reintentar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Vuelve a intentar mostrar el portal."
+        },
+        {
+          "testid": "error.raiz.inicio",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Va al inicio (/)."
+        }
+      ]
+    },
+    {
+      "vista": "login",
+      "ruta": "/login",
+      "roles": [],
+      "descripcion": "Inicio de sesión (sin sesión).",
+      "selectores": [
+        {
+          "testid": "login.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor del login."
+        },
+        {
+          "testid": "login.formulario.correo",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Correo del usuario."
+        },
+        {
+          "testid": "login.formulario.clave",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Contraseña (mínimo 8 caracteres)."
+        },
+        {
+          "testid": "login.formulario.entrar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Inicia sesión: va a la ruta pedida o al Tablero; con credenciales inválidas muestra comun.error.caja."
+        }
+      ]
+    },
+    {
+      "vista": "tablero",
+      "ruta": "/",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver",
+        "member",
+        "viewer"
+      ],
+      "descripcion": "KPIs, líneas de producción y kanban; se refresca solo según el polling de la organización.",
+      "selectores": [
+        {
+          "testid": "tablero.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "tablero.carga.reintentar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Reintenta la carga del tablero.",
+          "condicion": "si falló la carga inicial"
+        },
+        {
+          "testid": "tablero.cabecera.nuevo-ticket",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre Nuevo ticket."
+        },
+        {
+          "testid": "tablero.refresco.aviso",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso de refresco fallido con la hora de la última actualización correcta; los datos anteriores se mantienen.",
+          "condicion": "si falló un refresco"
+        },
+        {
+          "testid": "tablero.kpis.en-cola",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "KPI: tickets en cola (Triage)."
+        },
+        {
+          "testid": "tablero.kpis.en-proceso",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "KPI: tickets en proceso."
+        },
+        {
+          "testid": "tablero.kpis.esperando-aprobacion",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "KPI: tickets esperando aprobación."
+        },
+        {
+          "testid": "tablero.kpis.en-produccion",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "KPI: tickets en producción en los últimos 30 días."
+        },
+        {
+          "testid": "tablero.lineas.tabla",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Tabla de líneas de producción."
+        },
+        {
+          "testid": "tablero.lineas.fila",
+          "tipo": "table",
+          "accion": "click",
+          "descripcion": "Línea de producción; si tiene un ticket asignado, abre su detalle.",
+          "repetido": true
+        },
+        {
+          "testid": "tablero.kanban.col-triage",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Columna del kanban para la etapa «triage», con su contador."
+        },
+        {
+          "testid": "tablero.kanban.col-design",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Columna del kanban para la etapa «design», con su contador."
+        },
+        {
+          "testid": "tablero.kanban.col-build",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Columna del kanban para la etapa «build», con su contador."
+        },
+        {
+          "testid": "tablero.kanban.col-qa",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Columna del kanban para la etapa «qa», con su contador."
+        },
+        {
+          "testid": "tablero.kanban.col-security",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Columna del kanban para la etapa «security», con su contador."
+        },
+        {
+          "testid": "tablero.kanban.col-deploy",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Columna del kanban para la etapa «deploy», con su contador."
+        },
+        {
+          "testid": "tablero.kanban.tarjeta",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Ticket en el kanban; borde punteado si espera un gate. Abre su detalle.",
+          "repetido": true
+        },
+        {
+          "testid": "tablero.kanban.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "«No hay tickets en curso», sobre las columnas del kanban. Componente <EstadoVacio> (KC-PT-09-4): título y explicación.",
+          "condicion": "si ninguna columna tiene tickets"
+        }
+      ]
+    },
+    {
+      "vista": "tickets",
+      "ruta": "/tickets",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver",
+        "member",
+        "viewer"
+      ],
+      "descripcion": "Listado de tickets con búsqueda, filtros y paginación en la URL.",
+      "selectores": [
+        {
+          "testid": "tickets.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "tickets.cabecera.nueva-funcionalidad",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre Nueva funcionalidad."
+        },
+        {
+          "testid": "tickets.cabecera.nuevo-ticket",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre Nuevo ticket."
+        },
+        {
+          "testid": "tickets.filtros.busqueda",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Búsqueda por texto: consulta al dejar de escribir (350 ms) y vuelve a la página 1."
+        },
+        {
+          "testid": "tickets.filtros.etapa",
+          "tipo": "input",
+          "accion": "seleccionar",
+          "descripcion": "Filtro por etapa; vuelve a la página 1."
+        },
+        {
+          "testid": "tickets.filtros.prioridad",
+          "tipo": "input",
+          "accion": "seleccionar",
+          "descripcion": "Filtro por prioridad (alta, media, baja); vuelve a la página 1."
+        },
+        {
+          "testid": "tickets.lista.tabla",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Tabla de tickets."
+        },
+        {
+          "testid": "tickets.lista.fila",
+          "tipo": "table",
+          "accion": "click",
+          "descripcion": "Ticket del listado; abre su detalle.",
+          "repetido": true
+        },
+        {
+          "testid": "tickets.lista.vacio",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Fila de estado vacío: «Ningún ticket coincide con la búsqueda» con búsqueda o filtros, o «Aún no hay tickets». Componente <EstadoVacio> (KC-PT-09-4): título y explicación.",
+          "condicion": "si la búsqueda o los filtros no devuelven tickets"
+        },
+        {
+          "testid": "tickets.paginacion.contenedor",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Paginación del listado.",
+          "condicion": "solo si hay más de una página"
+        },
+        {
+          "testid": "tickets.paginacion.anterior",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Va a la página anterior.",
+          "condicion": "deshabilitado en la página 1"
+        },
+        {
+          "testid": "tickets.paginacion.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Texto «Página N de M»."
+        },
+        {
+          "testid": "tickets.paginacion.siguiente",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Va a la página siguiente; la página queda en la URL (?page=N).",
+          "condicion": "deshabilitado en la última página"
+        }
+      ]
+    },
+    {
+      "vista": "detalle-ticket",
+      "ruta": "/tickets/:numero",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver",
+        "member",
+        "viewer"
+      ],
+      "descripcion": "Detalle de un ticket: pipeline, 5 pestañas, panel de gate y acciones. Se refresca cada 20 s.",
+      "selectores": [
+        {
+          "testid": "detalle-ticket.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "detalle-ticket.cabecera.volver",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Vuelve a Tickets."
+        },
+        {
+          "testid": "detalle-ticket.cabecera.origen",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Origen del ticket con su nombre (Portal, Jira, GitHub, Kallicode Help o CoreStream); un origen desconocido, tal cual."
+        },
+        {
+          "testid": "detalle-ticket.pipeline.etapa-triage",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Etapa «triage» del pipeline; clase done si terminó, now si es la actual."
+        },
+        {
+          "testid": "detalle-ticket.pipeline.etapa-design",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Etapa «design» del pipeline; clase done si terminó, now si es la actual."
+        },
+        {
+          "testid": "detalle-ticket.pipeline.etapa-build",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Etapa «build» del pipeline; clase done si terminó, now si es la actual."
+        },
+        {
+          "testid": "detalle-ticket.pipeline.etapa-qa",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Etapa «qa» del pipeline; clase done si terminó, now si es la actual."
+        },
+        {
+          "testid": "detalle-ticket.pipeline.etapa-security",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Etapa «security» del pipeline; clase done si terminó, now si es la actual."
+        },
+        {
+          "testid": "detalle-ticket.pipeline.etapa-deploy",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Etapa «deploy» del pipeline; clase done si terminó, now si es la actual."
+        },
+        {
+          "testid": "detalle-ticket.pipeline.etapa-produccion",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Etapa «produccion» del pipeline; clase done si terminó, now si es la actual."
+        },
+        {
+          "testid": "detalle-ticket.pestanas.spec",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre la pestaña Spec."
+        },
+        {
+          "testid": "detalle-ticket.pestanas.evidencia",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre la pestaña Evidencia QA."
+        },
+        {
+          "testid": "detalle-ticket.pestanas.seguridad",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre la pestaña Seguridad."
+        },
+        {
+          "testid": "detalle-ticket.pestanas.consumo",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre la pestaña Consumo."
+        },
+        {
+          "testid": "detalle-ticket.pestanas.actividad",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre la pestaña Actividad."
+        },
+        {
+          "testid": "detalle-ticket.spec.contenido",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Spec: alternativas, criterios Given/When/Then y alcance autorizado."
+        },
+        {
+          "testid": "detalle-ticket.spec.sin-datos",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Pestaña Spec sin datos («—»).",
+          "condicion": "el backend responde 404: aún no hay spec"
+        },
+        {
+          "testid": "detalle-ticket.evidencia.tabla",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Matriz de evidencia QA por criterio (pasa, falla, flaky)."
+        },
+        {
+          "testid": "detalle-ticket.evidencia.sin-datos",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Pestaña Evidencia QA sin datos («—»).",
+          "condicion": "el backend responde 404: aún no hay corridas de QA"
+        },
+        {
+          "testid": "detalle-ticket.evidencia.galeria",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Galería de capturas, videos y trazas de la corrida, agrupada por criterio."
+        },
+        {
+          "testid": "detalle-ticket.evidencia.galeria-vacia",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "La corrida no guardó capturas, videos ni trazas.",
+          "condicion": "ningún criterio trae evidencias"
+        },
+        {
+          "testid": "detalle-ticket.evidencia.item",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Una evidencia (captura, video, traza u otro archivo); se repite por evidencia y se distingue por su texto."
+        },
+        {
+          "testid": "detalle-ticket.evidencia.miniatura",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Miniatura de la captura; abre la imagen en una pestaña nueva.",
+          "condicion": "captura con enlace de descarga"
+        },
+        {
+          "testid": "detalle-ticket.evidencia.ver-video",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el video en el diálogo detalle-ticket.video.dialogo.",
+          "condicion": "video con enlace de descarga"
+        },
+        {
+          "testid": "detalle-ticket.evidencia.descargar",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Descarga la evidencia con su enlace firmado (se abre en una pestaña nueva).",
+          "condicion": "la evidencia trae download_url"
+        },
+        {
+          "testid": "detalle-ticket.evidencia.no-disponible",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "La evidencia aún no tiene enlace de descarga.",
+          "condicion": "el backend no envía download_url (pendiente de KC-BE-08-5)"
+        },
+        {
+          "testid": "detalle-ticket.evidencia.renovando",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso: el enlace venció y se pidió uno nuevo.",
+          "condicion": "se usó un enlace con expira_en vencido, hasta recibir la respuesta nueva"
+        },
+        {
+          "testid": "detalle-ticket.video.dialogo",
+          "tipo": "modal",
+          "accion": "verificar",
+          "descripcion": "Diálogo con el video de la evidencia (role=dialog): el foco entra al abrir, queda atrapado con Tab y Escape lo cierra.",
+          "condicion": "después de detalle-ticket.evidencia.ver-video"
+        },
+        {
+          "testid": "detalle-ticket.video.reproductor",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Reproductor del video con controles."
+        },
+        {
+          "testid": "detalle-ticket.video.descargar",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Descarga el video que se está viendo."
+        },
+        {
+          "testid": "detalle-ticket.video.cerrar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cierra el diálogo del video; el foco vuelve a detalle-ticket.evidencia.ver-video."
+        },
+        {
+          "testid": "detalle-ticket.seguridad.tabla",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Hallazgos de seguridad con severidad y estado."
+        },
+        {
+          "testid": "detalle-ticket.seguridad.bloqueo",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso: severidad alta sin resolver bloquea el Deploy.",
+          "condicion": "si hay un hallazgo que bloquea el deploy"
+        },
+        {
+          "testid": "detalle-ticket.seguridad.sin-datos",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Pestaña Seguridad sin datos («—»).",
+          "condicion": "el backend responde 404"
+        },
+        {
+          "testid": "detalle-ticket.consumo.tabla",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Consumo del ticket por función y modelo."
+        },
+        {
+          "testid": "detalle-ticket.consumo.sin-datos",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Pestaña Consumo sin datos («—»).",
+          "condicion": "el backend responde 404"
+        },
+        {
+          "testid": "detalle-ticket.actividad.lista",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Actividad del ticket: fecha, actor y evento."
+        },
+        {
+          "testid": "detalle-ticket.actividad.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "«Sin actividad registrada» en la pestaña Actividad. Componente <EstadoVacio> (KC-PT-09-4): título y explicación.",
+          "condicion": "si el ticket no tiene actividad (primera página vacía)"
+        },
+        {
+          "testid": "detalle-ticket.actividad.sin-datos",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Pestaña Actividad sin datos («—»).",
+          "condicion": "el backend responde 404"
+        },
+        {
+          "testid": "detalle-ticket.paginacion.contenedor",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Paginación del listado.",
+          "condicion": "pestaña Actividad; solo si hay más de una página"
+        },
+        {
+          "testid": "detalle-ticket.paginacion.anterior",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Va a la página anterior.",
+          "condicion": "pestaña Actividad; deshabilitado en la página 1"
+        },
+        {
+          "testid": "detalle-ticket.paginacion.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Texto «Página N» (el backend no informa el total).",
+          "condicion": "pestaña Actividad"
+        },
+        {
+          "testid": "detalle-ticket.paginacion.siguiente",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Va a la página siguiente; la página queda en la URL (?actividad=N).",
+          "condicion": "pestaña Actividad; deshabilitado si la página no vino llena"
+        },
+        {
+          "testid": "detalle-ticket.resumen.impacto-pendiente",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "El impacto aún no está calculado.",
+          "condicion": "el triage no corrió (detalle.radio_impacto null)"
+        },
+        {
+          "testid": "detalle-ticket.resumen.impacto-radio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Radio de impacto del triage: Bajo, Medio o Alto (con el color de la prioridad).",
+          "condicion": "el triage calculó el radio"
+        },
+        {
+          "testid": "detalle-ticket.resumen.impacto-riesgo",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Riesgo de regresión del triage, en porcentaje.",
+          "condicion": "el triage calculó el riesgo"
+        },
+        {
+          "testid": "detalle-ticket.resumen.impacto-modulos",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Módulos afectados según el triage (lista).",
+          "condicion": "el triage encontró módulos afectados"
+        },
+        {
+          "testid": "detalle-ticket.resumen.pr",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre el PR del ticket en una pestaña nueva.",
+          "condicion": "si el ticket tiene PR con URL http(s)"
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.lista",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Visualizadores del ticket (lista): nombre, avatar y marca del creador y de quien mira."
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.item",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Un visualizador; se repite por persona y se distingue por su nombre."
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.quitar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Quita a ese visualizador (DELETE /tickets/{numero}/watchers/{user_id}); el foco pasa a la lista.",
+          "condicion": "owner, admin o el creador del ticket; nunca sobre el creador ni sobre uno mismo"
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.seguir",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Se agrega a uno mismo como visualizador; el mismo botón pasa a dejar-de-seguir.",
+          "condicion": "no sigue el ticket, no es viewer y hay cupo"
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.dejar-de-seguir",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Se quita a uno mismo; el mismo botón pasa a seguir.",
+          "condicion": "sigue el ticket y no es su creador"
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.agregar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre o cierra el buscador de personas (aria-expanded).",
+          "condicion": "owner, admin, architect o approver, y hay cupo"
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.buscador",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Buscador de personas activas de la organización (GET /users).",
+          "condicion": "después de detalle-ticket.visualizadores.agregar"
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.buscar",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Nombre o correo a buscar; se consulta al dejar de escribir."
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.resultado",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Agrega a esa persona (POST /tickets/{numero}/watchers); se repite por resultado y excluye a quienes ya son visualizadores. El foco vuelve al buscador."
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.sin-resultados",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "No hay más personas que coincidan.",
+          "condicion": "la búsqueda no deja candidatos"
+        },
+        {
+          "testid": "detalle-ticket.visualizadores.limite",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "El ticket ya tiene el máximo de 25 visualizadores; no se ofrece agregar ni seguir.",
+          "condicion": "25 visualizadores"
+        },
+        {
+          "testid": "detalle-ticket.gate.panel",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Panel para firmar o devolver el gate pendiente.",
+          "condicion": "si hay un gate pendiente y el rol puede firmarlo: Gate 1 y 2 owner, admin, architect o approver; Gate 3 solo architect"
+        },
+        {
+          "testid": "detalle-ticket.gate.alternativa",
+          "tipo": "input",
+          "accion": "seleccionar",
+          "descripcion": "Alternativa de diseño a aprobar; propone la recomendada.",
+          "condicion": "Gate 1 con más de una alternativa"
+        },
+        {
+          "testid": "detalle-ticket.gate.comentario",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Comentario de la decisión; vuelve como contexto al pipeline."
+        },
+        {
+          "testid": "detalle-ticket.gate.aprobar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el modal de firma (detalle-ticket.firma.dialogo) para aprobar el gate; la firma se confirma ahí."
+        },
+        {
+          "testid": "detalle-ticket.gate.pedir-cambios",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el modal de firma (detalle-ticket.firma.dialogo) para devolver el ticket con cambios.",
+          "condicion": "habilitado con un comentario de 10 caracteres o más"
+        },
+        {
+          "testid": "detalle-ticket.firma.dialogo",
+          "tipo": "modal",
+          "accion": "verificar",
+          "descripcion": "Modal de firma (role=dialog): el foco entra al abrir, queda atrapado con Tab y Escape lo cierra salvo mientras se envía.",
+          "condicion": "después de detalle-ticket.gate.aprobar o pedir-cambios"
+        },
+        {
+          "testid": "detalle-ticket.firma.resumen",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Qué se firma: ticket, gate, alternativa elegida (Gate 1) y comentario.",
+          "condicion": "antes de confirmar"
+        },
+        {
+          "testid": "detalle-ticket.firma.cancelar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cierra el modal sin decidir; el foco vuelve al botón que lo abrió.",
+          "condicion": "antes de confirmar; deshabilitado mientras se envía"
+        },
+        {
+          "testid": "detalle-ticket.firma.confirmar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Envía la decisión: firma el gate (approve) o pide cambios (request-changes).",
+          "condicion": "antes de confirmar; deshabilitado mientras se envía"
+        },
+        {
+          "testid": "detalle-ticket.firma.resultado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Resultado de la decisión: «GATE N firmado.» o la etapa a la que vuelve el ticket con su iteración.",
+          "condicion": "después de confirmar"
+        },
+        {
+          "testid": "detalle-ticket.firma.sello",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sello de la firma en la cadena de auditoría.",
+          "condicion": "después de firmar (approve)"
+        },
+        {
+          "testid": "detalle-ticket.firma.aviso-cuota",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso del backend: la estimación de LOC de la spec supera la cuota restante del ciclo.",
+          "condicion": "después de firmar el Gate 1, si el backend envía aviso_cuota"
+        },
+        {
+          "testid": "detalle-ticket.firma.cerrar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cierra el modal después de decidir; el foco vuelve al contenido principal.",
+          "condicion": "después de confirmar"
+        },
+        {
+          "testid": "detalle-ticket.firmas.cadena",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Cadena de firmas de los gates 1, 2 y 3, en orden (GET /tickets/{numero}/gates)."
+        },
+        {
+          "testid": "detalle-ticket.firmas.gate",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Un gate de la cadena; se repite por gate en orden (1, 2, 3). El que espera firma lleva aria-current=step."
+        },
+        {
+          "testid": "detalle-ticket.firmas.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Estado del gate: Firmado, Esperando firma o Aún no se alcanza."
+        },
+        {
+          "testid": "detalle-ticket.firmas.sello",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sello completo de la firma en la cadena de auditoría (la vista lo recorta con «…»).",
+          "condicion": "el gate está firmado"
+        },
+        {
+          "testid": "detalle-ticket.firmas.expediente",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre el expediente del ticket, donde se verifica la cadena de hashes.",
+          "condicion": "hay al menos un gate firmado y el rol puede ver /auditoria/:numero (admin, owner, architect, approver)"
+        },
+        {
+          "testid": "detalle-ticket.acciones.cancelar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el modal de cancelación (detalle-ticket.cancelacion.dialogo).",
+          "condicion": "creador del ticket, owner o admin; no en deploy, producción ni cancelado"
+        },
+        {
+          "testid": "detalle-ticket.cancelacion.dialogo",
+          "tipo": "modal",
+          "accion": "verificar",
+          "descripcion": "Modal de cancelación (role=dialog): avisa que no se puede deshacer; el foco entra al motivo, queda atrapado con Tab y Escape lo cierra salvo mientras se envía.",
+          "condicion": "después de detalle-ticket.acciones.cancelar"
+        },
+        {
+          "testid": "detalle-ticket.cancelacion.motivo",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Motivo de la cancelación (5 a 500 caracteres); queda en la auditoría del ticket."
+        },
+        {
+          "testid": "detalle-ticket.cancelacion.error",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Error del motivo, del portal o del 422 del backend.",
+          "condicion": "el motivo no cumple la regla al confirmar, o el backend lo rechaza"
+        },
+        {
+          "testid": "detalle-ticket.cancelacion.volver",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cierra el modal sin cancelar; el foco vuelve a detalle-ticket.acciones.cancelar."
+        },
+        {
+          "testid": "detalle-ticket.cancelacion.confirmar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cancela el ticket (PATCH accion=cancelar) y vuelve a la lista de tickets.",
+          "condicion": "el motivo es válido"
+        }
+      ]
+    },
+    {
+      "vista": "nuevo-ticket",
+      "ruta": "/nuevo-ticket",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver",
+        "member"
+      ],
+      "descripcion": "Alta de bug o mejora con duplicados en vivo y evidencia adjunta.",
+      "selectores": [
+        {
+          "testid": "nuevo-ticket.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "nuevo-ticket.formulario.tipo-bug",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Marca el ticket como bug (opción por defecto)."
+        },
+        {
+          "testid": "nuevo-ticket.formulario.tipo-mejora",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Marca el ticket como mejora."
+        },
+        {
+          "testid": "nuevo-ticket.formulario.tipo-funcionalidad",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Lleva a Nueva funcionalidad."
+        },
+        {
+          "testid": "nuevo-ticket.formulario.titulo",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Título (5 a 200 caracteres)."
+        },
+        {
+          "testid": "nuevo-ticket.formulario.descripcion",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Descripción (10 caracteres o más); con 10+ caracteres entre título y descripción consulta duplicados."
+        },
+        {
+          "testid": "nuevo-ticket.formulario.prioridad",
+          "tipo": "input",
+          "accion": "seleccionar",
+          "descripcion": "Prioridad: alta, media (por defecto) o baja."
+        },
+        {
+          "testid": "nuevo-ticket.formulario.modulo",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Módulo o pantalla afectada (opcional)."
+        },
+        {
+          "testid": "nuevo-ticket.formulario.aviso",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso de cuota mensual agotada: el ticket quedó en cola; luego abre su detalle.",
+          "condicion": "ticket creado con la cuota agotada"
+        },
+        {
+          "testid": "nuevo-ticket.formulario.cancelar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Vuelve a Tickets sin crear el ticket."
+        },
+        {
+          "testid": "nuevo-ticket.formulario.enviar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Crea el ticket con los adjuntos ya subidos y abre su detalle.",
+          "condicion": "deshabilitado mientras se envía o hay adjuntos subiendo"
+        },
+        {
+          "testid": "nuevo-ticket.errores.resumen",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso «Revisa los campos marcados» (role=alert); lista los errores de campos que el formulario no muestra.",
+          "condicion": "al enviar con errores, o tras un 422 VALIDACION_ENTRADA"
+        },
+        {
+          "testid": "nuevo-ticket.errores.titulo",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Error del campo titulo (5 a 200 caracteres), del portal o del 422 del backend; el control queda con aria-invalid.",
+          "condicion": "el campo no cumple su regla al enviar, o el backend lo rechaza"
+        },
+        {
+          "testid": "nuevo-ticket.errores.descripcion",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Error del campo descripcion (10 a 10.000 caracteres), del portal o del 422 del backend; el control queda con aria-invalid.",
+          "condicion": "el campo no cumple su regla al enviar, o el backend lo rechaza"
+        },
+        {
+          "testid": "nuevo-ticket.errores.modulo",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Error del campo modulo (hasta 200 caracteres), del portal o del 422 del backend; el control queda con aria-invalid.",
+          "condicion": "el campo no cumple su regla al enviar, o el backend lo rechaza"
+        },
+        {
+          "testid": "nuevo-ticket.similares.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sin posibles duplicados («—»)."
+        },
+        {
+          "testid": "nuevo-ticket.similares.tarjeta",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Posible duplicado con su % de similitud; abre su detalle.",
+          "condicion": "si el backend encuentra tickets parecidos",
+          "repetido": true
+        },
+        {
+          "testid": "nuevo-ticket.adjuntos.zona",
+          "tipo": "card",
+          "accion": "soltar",
+          "descripcion": "Zona de arrastre de archivos. Pegar una captura en cualquier parte del formulario también la adjunta."
+        },
+        {
+          "testid": "nuevo-ticket.adjuntos.elegir",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el selector de archivos del sistema."
+        },
+        {
+          "testid": "nuevo-ticket.adjuntos.entrada",
+          "tipo": "input",
+          "accion": "subir",
+          "descripcion": "input type=file oculto: usar setInputFiles. Acepta imágenes, video, PDF, DOCX, MD, TXT, CSV y ZIP."
+        },
+        {
+          "testid": "nuevo-ticket.adjuntos.archivo",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Archivo agregado: nombre, tamaño y estado.",
+          "repetido": true
+        },
+        {
+          "testid": "nuevo-ticket.adjuntos.progreso",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Barra de progreso de la subida (aria-label «Subida de <nombre>»).",
+          "condicion": "mientras el archivo se sube",
+          "repetido": true
+        },
+        {
+          "testid": "nuevo-ticket.adjuntos.error",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Motivo del rechazo o del fallo: tipo no permitido, vacío, más de 25 MB, más de 10 archivos o cuota de almacenamiento agotada (con trace_id si viene del backend).",
+          "condicion": "archivo rechazado o con error",
+          "repetido": true
+        },
+        {
+          "testid": "nuevo-ticket.adjuntos.reintentar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Vuelve a subir el archivo.",
+          "condicion": "solo en fallos de red o del almacenamiento",
+          "repetido": true
+        },
+        {
+          "testid": "nuevo-ticket.adjuntos.quitar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Quita el archivo de la lista y cancela su subida si está en curso.",
+          "repetido": true
+        },
+        {
+          "testid": "nuevo-ticket.que-pasa.panel",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Panel «¿Qué pasa después de enviar?»: los pasos del pipeline, la cola por cuota y dónde seguir el avance."
+        },
+        {
+          "testid": "nuevo-ticket.que-pasa.paso",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Un paso del pipeline, en orden (triage, diseño, Gate 1, build, QA, Gate 2, seguridad, Gate 3, producción); los gates llevan «Firma humana»."
+        }
+      ]
+    },
+    {
+      "vista": "nueva-funcionalidad",
+      "ruta": "/nueva-funcionalidad",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver",
+        "member"
+      ],
+      "descripcion": "Alta de funcionalidad: objetivo, criterios Given/When/Then, impacto en vivo y documentos.",
+      "selectores": [
+        {
+          "testid": "nueva-funcionalidad.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "nueva-funcionalidad.formulario.nombre",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Nombre de la funcionalidad (5 a 200 caracteres)."
+        },
+        {
+          "testid": "nueva-funcionalidad.formulario.objetivo",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Objetivo de negocio (20 caracteres o más); con 10+ caracteres entre nombre y objetivo consulta el impacto."
+        },
+        {
+          "testid": "nueva-funcionalidad.criterios.fila",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Criterio de aceptación.",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.criterios.dado",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Campo «Dado que…» del criterio.",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.criterios.cuando",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Campo «Cuando…» del criterio.",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.criterios.entonces",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Campo «Entonces…» del criterio.",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.criterios.quitar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Quita el criterio.",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.criterios.error",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Errores de un criterio (Dado, Cuando y Entonces: 5 a 500 caracteres cada uno), bajo su fila; se repite por fila. Un criterio en blanco no se envía.",
+          "condicion": "el criterio está a medias o el backend lo rechaza"
+        },
+        {
+          "testid": "nueva-funcionalidad.criterios.agregar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Agrega un criterio vacío."
+        },
+        {
+          "testid": "nueva-funcionalidad.formulario.cancelar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Vuelve a Tickets sin crear la funcionalidad."
+        },
+        {
+          "testid": "nueva-funcionalidad.formulario.enviar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Crea la funcionalidad con los criterios completos y los adjuntos subidos; abre su detalle.",
+          "condicion": "deshabilitado mientras se envía o hay adjuntos subiendo"
+        },
+        {
+          "testid": "nueva-funcionalidad.errores.resumen",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso «Revisa los campos marcados» (role=alert); lista los errores de campos que el formulario no muestra.",
+          "condicion": "al enviar con errores, o tras un 422 VALIDACION_ENTRADA"
+        },
+        {
+          "testid": "nueva-funcionalidad.errores.nombre",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Error del campo nombre (5 a 200 caracteres), del portal o del 422 del backend; el control queda con aria-invalid.",
+          "condicion": "el campo no cumple su regla al enviar, o el backend lo rechaza"
+        },
+        {
+          "testid": "nueva-funcionalidad.errores.objetivo",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Error del campo objetivo (20 a 10.000 caracteres), del portal o del 422 del backend; el control queda con aria-invalid.",
+          "condicion": "el campo no cumple su regla al enviar, o el backend lo rechaza"
+        },
+        {
+          "testid": "nueva-funcionalidad.impacto.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sin impacto estimado («—»)."
+        },
+        {
+          "testid": "nueva-funcionalidad.impacto.modulo",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Módulo afectado según el impacto estimado.",
+          "condicion": "si hay impacto",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.impacto.tabla",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Tabla de base de datos afectada según el impacto estimado.",
+          "condicion": "si hay impacto",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.impacto.confianza",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Confianza del impacto estimado (%).",
+          "condicion": "si hay impacto"
+        },
+        {
+          "testid": "nueva-funcionalidad.adjuntos.zona",
+          "tipo": "card",
+          "accion": "soltar",
+          "descripcion": "Zona de arrastre de archivos. Pegar una captura en cualquier parte del formulario también la adjunta."
+        },
+        {
+          "testid": "nueva-funcionalidad.adjuntos.elegir",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el selector de archivos del sistema."
+        },
+        {
+          "testid": "nueva-funcionalidad.adjuntos.entrada",
+          "tipo": "input",
+          "accion": "subir",
+          "descripcion": "input type=file oculto: usar setInputFiles. Acepta imágenes, video, PDF, DOCX, MD, TXT, CSV y ZIP."
+        },
+        {
+          "testid": "nueva-funcionalidad.adjuntos.archivo",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Archivo agregado: nombre, tamaño y estado.",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.adjuntos.progreso",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Barra de progreso de la subida (aria-label «Subida de <nombre>»).",
+          "condicion": "mientras el archivo se sube",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.adjuntos.error",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Motivo del rechazo o del fallo: tipo no permitido, vacío, más de 25 MB, más de 10 archivos o cuota de almacenamiento agotada (con trace_id si viene del backend).",
+          "condicion": "archivo rechazado o con error",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.adjuntos.reintentar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Vuelve a subir el archivo.",
+          "condicion": "solo en fallos de red o del almacenamiento",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.adjuntos.quitar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Quita el archivo de la lista y cancela su subida si está en curso.",
+          "repetido": true
+        },
+        {
+          "testid": "nueva-funcionalidad.vista-previa.panel",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Vista previa de lo que recibe el arquitecto IA: nombre, objetivo y criterios Dado/cuando/entonces; se actualiza al escribir."
+        },
+        {
+          "testid": "nueva-funcionalidad.vista-previa.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Vista previa sin contenido todavía.",
+          "condicion": "sin nombre, objetivo ni criterios"
+        },
+        {
+          "testid": "nueva-funcionalidad.vista-previa.nombre",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Nombre de la funcionalidad en la vista previa («(falta)» si está vacío)."
+        },
+        {
+          "testid": "nueva-funcionalidad.vista-previa.objetivo",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Objetivo de negocio en la vista previa («(falta)» si está vacío)."
+        },
+        {
+          "testid": "nueva-funcionalidad.vista-previa.criterio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Un criterio como lo envía el formulario: «Dado …, cuando …, entonces …»; se repite por criterio no vacío y marca «(falta)» en la parte vacía.",
+          "condicion": "hay criterios con algo escrito"
+        },
+        {
+          "testid": "nueva-funcionalidad.que-pasa.panel",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Panel «¿Qué pasa después de enviar?»: los pasos del pipeline, la cola por cuota y dónde seguir el avance."
+        },
+        {
+          "testid": "nueva-funcionalidad.que-pasa.paso",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Un paso del pipeline, en orden (triage, diseño, Gate 1, build, QA, Gate 2, seguridad, Gate 3, producción); los gates llevan «Firma humana»."
+        }
+      ]
+    },
+    {
+      "vista": "aprobaciones",
+      "ruta": "/aprobaciones",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver"
+      ],
+      "descripcion": "Gates esperando la decisión del rol.",
+      "selectores": [
+        {
+          "testid": "aprobaciones.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "aprobaciones.lista.tarjeta",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Gate pendiente: número, título, qué se aprueba y desde cuándo espera.",
+          "repetido": true
+        },
+        {
+          "testid": "aprobaciones.lista.revisar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el detalle del ticket para decidir.",
+          "repetido": true
+        },
+        {
+          "testid": "aprobaciones.lista.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "«No hay gates esperando tu firma». Componente <EstadoVacio> (KC-PT-09-4): título y explicación.",
+          "condicion": "si no hay gates pendientes"
+        }
+      ]
+    },
+    {
+      "vista": "auditoria",
+      "ruta": "/auditoria",
+      "roles": [
+        "owner",
+        "admin",
+        "architect"
+      ],
+      "descripcion": "Explorador de eventos de auditoría con búsqueda, filtro por actor y paginación.",
+      "selectores": [
+        {
+          "testid": "auditoria.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "auditoria.filtros.busqueda",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Búsqueda en el texto de los eventos (q): llega a la URL al dejar de escribir (350 ms) y vuelve a la página 1."
+        },
+        {
+          "testid": "auditoria.filtros.actor",
+          "tipo": "input",
+          "accion": "seleccionar",
+          "descripcion": "Filtro por tipo de actor (?actor=humano|agente|sistema): humano, agente IA o sistema; vuelve a la página 1."
+        },
+        {
+          "testid": "auditoria.filtros.ticket",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Filtro por número de ticket (?ticket=KC-1042), exacto: llega a la URL al dejar de escribir y vuelve a la página 1."
+        },
+        {
+          "testid": "auditoria.filtros.etapa",
+          "tipo": "input",
+          "accion": "seleccionar",
+          "descripcion": "Filtro por etapa del pipeline (?etapa=build); vuelve a la página 1."
+        },
+        {
+          "testid": "auditoria.filtros.desde",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Fecha inicial (input date, ?desde=AAAA-MM-DD): desde el inicio de ese día en la zona del navegador."
+        },
+        {
+          "testid": "auditoria.filtros.hasta",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Fecha final (input date, ?hasta=AAAA-MM-DD): incluye todo ese día. Con «desde», el rango máximo es de 92 días."
+        },
+        {
+          "testid": "auditoria.filtros.orden",
+          "tipo": "input",
+          "accion": "seleccionar",
+          "descripcion": "Orden (?orden=antiguos|etapa|actor); sin valor, los más recientes primero."
+        },
+        {
+          "testid": "auditoria.filtros.limpiar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Quita todos los filtros (solo aparece si hay alguno); el foco pasa a la búsqueda.",
+          "condicion": "con algún filtro aplicado"
+        },
+        {
+          "testid": "auditoria.filtros.error",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Error del rango de fechas («hasta» anterior a «desde», o más de 92 días); mientras está, no se consulta.",
+          "condicion": "con un rango de fechas inválido"
+        },
+        {
+          "testid": "auditoria.lista.tabla",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Tabla de eventos: fecha, ticket, actor, evento, modelo y sello."
+        },
+        {
+          "testid": "auditoria.lista.fila",
+          "tipo": "table",
+          "accion": "click",
+          "descripcion": "Evento; si tiene ticket, abre su expediente.",
+          "repetido": true
+        },
+        {
+          "testid": "auditoria.lista.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso de que no hay eventos con los filtros aplicados. Componente <EstadoVacio> (KC-PT-09-4): título y explicación.",
+          "condicion": "sin resultados"
+        },
+        {
+          "testid": "auditoria.cadena.resumen",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Cantidad de eventos registrados hoy."
+        },
+        {
+          "testid": "auditoria.paginacion.contenedor",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Paginación del listado.",
+          "condicion": "solo si hay más de una página"
+        },
+        {
+          "testid": "auditoria.paginacion.anterior",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Va a la página anterior.",
+          "condicion": "deshabilitado en la página 1"
+        },
+        {
+          "testid": "auditoria.paginacion.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Texto «Página N de M»."
+        },
+        {
+          "testid": "auditoria.paginacion.siguiente",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Va a la página siguiente; la página queda en la URL (?page=N).",
+          "condicion": "deshabilitado en la última página"
+        },
+        {
+          "testid": "auditoria.exportacion.csv",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Exporta a CSV los eventos con los filtros aplicados (sin el límite de 92 días). aria-disabled mientras se prepara o con un rango de fechas invertido.",
+          "condicion": "owner, admin y architect"
+        },
+        {
+          "testid": "auditoria.exportacion.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Región viva (role=status) del estado de la exportación: preparando, lista (con el enlace) o fallida.",
+          "condicion": "owner, admin y architect"
+        },
+        {
+          "testid": "auditoria.exportacion.descargar",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Enlace de descarga firmado (24 h) de la exportación lista; abre en otra pestaña.",
+          "condicion": "con la exportación lista"
+        }
+      ]
+    },
+    {
+      "vista": "expediente",
+      "ruta": "/auditoria/:numero",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "approver"
+      ],
+      "descripcion": "Expediente de auditoría de un ticket.",
+      "selectores": [
+        {
+          "testid": "expediente.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "expediente.cabecera.volver",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Vuelve a Auditoría."
+        },
+        {
+          "testid": "expediente.solicitante.datos",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Quién pidió el ticket, desde dónde y cuándo."
+        },
+        {
+          "testid": "expediente.integridad.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Integridad de los sellos del tramo del ticket: «✓ íntegra», «✗ rota» o «sin eventos que verificar». Refleja la última verificación (la del expediente o la pedida con expediente.integridad.verificar)."
+        },
+        {
+          "testid": "expediente.integridad.tramo",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Alcance de la verificación: eventos verificados del tramo del ticket y su rango (primer y último evento). Aclara que no verifica la cadena completa de la organización."
+        },
+        {
+          "testid": "expediente.integridad.roto",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Primer evento con el sello alterado (#id y resumen); los posteriores quedan sin confirmar. En expediente.eventos.lista cada evento lleva data-sello: confirmado, alterado o sin-confirmar.",
+          "condicion": "si la verificación encontró un sello alterado"
+        },
+        {
+          "testid": "expediente.integridad.verificar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Vuelve a verificar los sellos del tramo del ticket (GET /audit/integrity?ticket_id); aria-disabled mientras verifica.",
+          "condicion": "owner, admin y architect (el approver ve la verificación del expediente)"
+        },
+        {
+          "testid": "expediente.integridad.resultado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Región viva (role=status) con el resultado de la última verificación pedida: hora, eventos verificados y si la cadena está íntegra.",
+          "condicion": "owner, admin y architect"
+        },
+        {
+          "testid": "expediente.firmas.tabla",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Firmas de gates con actor, fecha, comentario y sello."
+        },
+        {
+          "testid": "expediente.pasos.lista",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Pasos LLM por etapa: modelo, tier, validación, tokens y duración."
+        },
+        {
+          "testid": "expediente.pasos.inspeccionar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el panel de inspección del paso de su fila (se repite por paso; el nombre accesible incluye el paso).",
+          "condicion": "owner, admin y architect (el approver ve los pasos, pero no sus trazas)"
+        },
+        {
+          "testid": "expediente.paso.panel",
+          "tipo": "modal",
+          "accion": "verificar",
+          "descripcion": "Panel de inspección de un paso LLM (GET /audit/steps/{step_id}); Escape o expediente.paso.cerrar lo cierran y el foco vuelve al botón.",
+          "condicion": "con el panel abierto"
+        },
+        {
+          "testid": "expediente.paso.datos",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Etapa, plantilla y versión, modelo y tier, confianza, validación, reintentos, tokens (entrada, salida y total) y duración.",
+          "condicion": "con el panel abierto"
+        },
+        {
+          "testid": "expediente.paso.entrada",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Entrada al modelo: el JSON con sangría leído de la URL firmada, o por qué no se puede mostrar (sin traza, CORS del almacenamiento, enlace vencido).",
+          "condicion": "con el panel abierto"
+        },
+        {
+          "testid": "expediente.paso.salida",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Salida del modelo, igual que expediente.paso.entrada.",
+          "condicion": "con el panel abierto"
+        },
+        {
+          "testid": "expediente.paso.abrir-entrada",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre la traza de entrada en otra pestaña (URL firmada, 10 min).",
+          "condicion": "si el paso tiene la traza en Blob"
+        },
+        {
+          "testid": "expediente.paso.abrir-salida",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre la traza de salida en otra pestaña (URL firmada, 10 min).",
+          "condicion": "si el paso tiene la traza en Blob"
+        },
+        {
+          "testid": "expediente.paso.cerrar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cierra el panel de inspección.",
+          "condicion": "con el panel abierto"
+        },
+        {
+          "testid": "expediente.cambios.lista",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Cambios de código aplicados (KC-BE-08-6): un archivo por cambio con su racional, el enlace al PR, la verificación de su sello y su diff unificado."
+        },
+        {
+          "testid": "expediente.cambios.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sin cambios registrados.",
+          "condicion": "si el ticket no tiene cambios"
+        },
+        {
+          "testid": "expediente.cambios.archivo",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre o cierra el diff del archivo (aria-expanded); muestra el nombre y las líneas agregadas y eliminadas. Se repite por archivo.",
+          "condicion": "si el ticket tiene cambios"
+        },
+        {
+          "testid": "expediente.cambios.pr",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Abre el PR del cambio en otra pestaña (solo URLs http/https).",
+          "condicion": "si el cambio tiene pr_url"
+        },
+        {
+          "testid": "expediente.cambios.verificacion",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sello del diff: el SHA-256 recalculado en el navegador coincide (✓) o no (✗) con el que registró el backend; sin verificar si el diff está cortado.",
+          "condicion": "si el ticket tiene cambios"
+        },
+        {
+          "testid": "expediente.cambios.diff",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Diff unificado del archivo con la numeración anterior y nueva; filas con clase diff-agregada, diff-eliminada, diff-contexto, diff-bloque, diff-cabecera o diff-aviso.",
+          "condicion": "con el archivo abierto (abierto al cargar si hay un solo archivo)"
+        },
+        {
+          "testid": "expediente.eventos.lista",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Eventos de auditoría del ticket.",
+          "condicion": "si el backend los incluye"
+        },
+        {
+          "testid": "expediente.exportacion.pdf",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Genera el expediente del ticket en PDF; aria-disabled mientras se prepara.",
+          "condicion": "owner, admin y architect (el approver ve el expediente, pero no exporta)"
+        },
+        {
+          "testid": "expediente.exportacion.csv",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Exporta a CSV los eventos del ticket; aria-disabled mientras se prepara.",
+          "condicion": "owner, admin y architect"
+        },
+        {
+          "testid": "expediente.exportacion.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Región viva (role=status) del estado de la exportación: preparando, lista (con el enlace) o fallida.",
+          "condicion": "owner, admin y architect"
+        },
+        {
+          "testid": "expediente.exportacion.descargar",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Enlace de descarga firmado (24 h) de la exportación lista; abre en otra pestaña.",
+          "condicion": "con la exportación lista"
+        }
+      ]
+    },
+    {
+      "vista": "onboarding",
+      "ruta": "/onboarding",
+      "roles": [
+        "owner",
+        "admin"
+      ],
+      "descripcion": "Asistente de alta de 5 pasos: repositorio, herramientas, mapa de ramas, documentación y activación, con progreso y reanudación (?paso=1…5).",
+      "selectores": [
+        {
+          "testid": "onboarding.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "onboarding.progreso.barra",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Barra de progreso (role=progressbar): pasos completos de 5, deducidos de lo que el backend tiene configurado."
+        },
+        {
+          "testid": "onboarding.pasos.paso",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Un paso del asistente; se repite en orden (repositorio, herramientas, ramas, documentación, activación). El actual lleva aria-current=step; abre ese paso (?paso=N)."
+        },
+        {
+          "testid": "onboarding.panel.contenido",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Panel del paso actual; al cambiar de paso, el foco va a su título."
+        },
+        {
+          "testid": "onboarding.panel.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Si el paso actual está completo o pendiente."
+        },
+        {
+          "testid": "onboarding.panel.configurar",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Lleva a Conexiones para configurar el paso (hasta que lleguen los formularios de cada paso).",
+          "condicion": "paso documentación"
+        },
+        {
+          "testid": "onboarding.navegacion.anterior",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Paso anterior; deshabilitado en el primero."
+        },
+        {
+          "testid": "onboarding.navegacion.siguiente",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Paso siguiente.",
+          "condicion": "no está en el último paso"
+        },
+        {
+          "testid": "onboarding.resumen.conexion",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Una conexión configurada (proveedor, nombre, estado y última prueba), con sus acciones; se repite por conexión.",
+          "condicion": "pasos repositorio y herramientas"
+        },
+        {
+          "testid": "onboarding.resumen.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aún no hay conexiones de esa categoría o el mapa de ramas no está configurado.",
+          "condicion": "pasos repositorio, herramientas y ramas"
+        },
+        {
+          "testid": "onboarding.resumen.ramas",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Mapa de ramas guardado (feature → staging → producción); se actualiza al guardar.",
+          "condicion": "paso ramas, con el mapa configurado"
+        },
+        {
+          "testid": "onboarding.resumen.documentos",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Cantidad de documentos subidos para el grafo.",
+          "condicion": "paso documentación"
+        },
+        {
+          "testid": "onboarding.resumen.grafo",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Avance del grafo de código en porcentaje.",
+          "condicion": "paso activación, con el estado del grafo disponible"
+        },
+        {
+          "testid": "onboarding.resumen.fabrica",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Si la fábrica está activa o no.",
+          "condicion": "paso activación"
+        },
+        {
+          "testid": "onboarding.categorias.repositorio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sección de conexiones de la categoría repositorio: su lista y el botón para agregar.",
+          "condicion": "paso repositorio"
+        },
+        {
+          "testid": "onboarding.categorias.tickets",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sección de conexiones de la categoría tickets: su lista y el botón para agregar.",
+          "condicion": "paso herramientas"
+        },
+        {
+          "testid": "onboarding.categorias.cicd",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sección de conexiones de la categoría cicd: su lista y el botón para agregar.",
+          "condicion": "paso herramientas"
+        },
+        {
+          "testid": "onboarding.categorias.database",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Sección de conexiones de la categoría database: su lista y el botón para agregar.",
+          "condicion": "paso herramientas"
+        },
+        {
+          "testid": "onboarding.formulario.abrir",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el formulario de alta de la categoría; uno por sección.",
+          "condicion": "pasos repositorio y herramientas, owner y admin",
+          "repetido": true
+        },
+        {
+          "testid": "onboarding.formulario.proveedor",
+          "tipo": "input",
+          "accion": "seleccionar",
+          "descripcion": "Proveedor de la conexión (select); al cambiarlo se vacían los campos. Los que el backend aún no sabe probar aparecen deshabilitados como «(próximamente)»; viene elegido el primero disponible.",
+          "condicion": "después de onboarding.formulario.abrir"
+        },
+        {
+          "testid": "onboarding.formulario.nombre",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Nombre de la conexión, opcional.",
+          "condicion": "después de onboarding.formulario.abrir"
+        },
+        {
+          "testid": "onboarding.formulario.repo-url",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "URL del repositorio (https://). Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: repositorios, GitHub Issues, GitHub Actions y GitLab CI"
+        },
+        {
+          "testid": "onboarding.formulario.token",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Token de acceso (password). Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: repositorios, GitHub Issues, GitHub Actions y GitLab CI"
+        },
+        {
+          "testid": "onboarding.formulario.url",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "URL del servicio (https://). Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: Jira, Kallicode Help, CoreStream y Jenkins"
+        },
+        {
+          "testid": "onboarding.formulario.proyecto",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Clave del proyecto. Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: Jira"
+        },
+        {
+          "testid": "onboarding.formulario.usuario",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Usuario. Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: Jira, Jenkins y bases de datos"
+        },
+        {
+          "testid": "onboarding.formulario.api-token",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Token de la API (password). Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: Jira, Kallicode Help, CoreStream y Jenkins"
+        },
+        {
+          "testid": "onboarding.formulario.webhook-secret",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Secreto del webhook, opcional (password). Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: gestores de tickets y CI/CD"
+        },
+        {
+          "testid": "onboarding.formulario.host",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Servidor de la base de datos. Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: bases de datos"
+        },
+        {
+          "testid": "onboarding.formulario.puerto",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Puerto (1–65535). Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: bases de datos"
+        },
+        {
+          "testid": "onboarding.formulario.base",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Nombre de la base de datos. Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: bases de datos"
+        },
+        {
+          "testid": "onboarding.formulario.contrasena",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Contraseña (password). Con error lleva aria-invalid y aria-describedby al mensaje.",
+          "condicion": "proveedor: bases de datos"
+        },
+        {
+          "testid": "onboarding.formulario.error",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Mensaje de error de un campo (requerido, URL https o puerto); se repite por campo con error.",
+          "condicion": "al enviar con campos inválidos",
+          "repetido": true
+        },
+        {
+          "testid": "onboarding.formulario.cancelar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cierra el formulario (alta o rotación) sin guardar nada.",
+          "condicion": "después de onboarding.formulario.abrir o onboarding.conexiones.rotar"
+        },
+        {
+          "testid": "onboarding.formulario.enviar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Prueba y guarda la conexión (alta) o las credenciales nuevas (rotación): el backend la prueba antes (CREDENCIALES_INVALIDAS o PERMISOS_EXCESIVOS si falla, y no cambia nada).",
+          "condicion": "después de onboarding.formulario.abrir o onboarding.conexiones.rotar"
+        },
+        {
+          "testid": "onboarding.formulario.exito",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Conexión creada con los permisos verificados, o credenciales rotadas (role=status).",
+          "condicion": "después de crear la conexión"
+        },
+        {
+          "testid": "onboarding.formulario.webhook",
+          "tipo": "input",
+          "accion": "verificar",
+          "descripcion": "URL del webhook entrante para configurar en la herramienta (solo lectura); no se vuelve a mostrar.",
+          "condicion": "después de crear una conexión de tickets o CI/CD"
+        },
+        {
+          "testid": "onboarding.conexiones.probar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Prueba la conexión (aria-label con el proveedor).",
+          "condicion": "pasos repositorio y herramientas, owner y admin",
+          "repetido": true
+        },
+        {
+          "testid": "onboarding.conexiones.resultado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Resultado de la prueba (role=status): responde, o falló con el motivo del backend.",
+          "condicion": "después de onboarding.conexiones.probar",
+          "repetido": true
+        },
+        {
+          "testid": "onboarding.conexiones.renombrar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre la edición del nombre de la conexión (aria-label con el proveedor).",
+          "condicion": "pasos repositorio y herramientas, owner y admin",
+          "repetido": true
+        },
+        {
+          "testid": "onboarding.conexiones.nombre",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Nombre nuevo de la conexión.",
+          "condicion": "después de onboarding.conexiones.renombrar"
+        },
+        {
+          "testid": "onboarding.conexiones.guardar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Guarda el nombre (PATCH); deshabilitado si está vacío.",
+          "condicion": "después de onboarding.conexiones.renombrar"
+        },
+        {
+          "testid": "onboarding.conexiones.eliminar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Pide confirmación para eliminar la conexión (aria-label con el proveedor).",
+          "condicion": "pasos repositorio y herramientas, solo owner",
+          "repetido": true
+        },
+        {
+          "testid": "onboarding.eliminacion.dialogo",
+          "tipo": "modal",
+          "accion": "verificar",
+          "descripcion": "Confirmación de eliminación (role=dialog): avisa que se borran las credenciales; Escape lo cierra salvo mientras se elimina.",
+          "condicion": "después de onboarding.conexiones.eliminar"
+        },
+        {
+          "testid": "onboarding.eliminacion.cancelar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cierra la confirmación sin eliminar.",
+          "condicion": "después de onboarding.conexiones.eliminar"
+        },
+        {
+          "testid": "onboarding.eliminacion.confirmar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Elimina la conexión (DELETE); CONEXION_EN_USO si un repositorio tiene trabajos activos.",
+          "condicion": "después de onboarding.conexiones.eliminar"
+        },
+        {
+          "testid": "onboarding.ramas.feature",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Patrón de las ramas de trabajo (admite *, p. ej. feature/*). Sin mapa trae el valor sugerido; con error lleva aria-invalid y aria-describedby a la ayuda y al mensaje.",
+          "condicion": "paso ramas"
+        },
+        {
+          "testid": "onboarding.ramas.staging",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Rama de staging. Sin mapa trae el valor sugerido; con error lleva aria-invalid y aria-describedby a la ayuda y al mensaje.",
+          "condicion": "paso ramas"
+        },
+        {
+          "testid": "onboarding.ramas.produccion",
+          "tipo": "input",
+          "accion": "escribir",
+          "descripcion": "Rama de producción; distinta de la de staging. Sin mapa trae el valor sugerido; con error lleva aria-invalid y aria-describedby a la ayuda y al mensaje.",
+          "condicion": "paso ramas"
+        },
+        {
+          "testid": "onboarding.ramas.error",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Mensaje de error de un campo (obligatorio, nombre de rama inválido, * fuera del patrón o producción igual a staging); se repite por campo con error.",
+          "condicion": "al guardar con campos inválidos o con un 422 del backend",
+          "repetido": true
+        },
+        {
+          "testid": "onboarding.ramas.guardar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Guarda el mapa (PUT /connections/branch-map); JOBS_ACTIVOS si hay trabajos en Build o Deploy.",
+          "condicion": "paso ramas"
+        },
+        {
+          "testid": "onboarding.ramas.exito",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Región role=status: queda vacía y muestra «Mapa de ramas guardado.» tras guardar; se vacía al volver a editar.",
+          "condicion": "paso ramas"
+        },
+        {
+          "testid": "onboarding.grafo.barra",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Avance del grafo (role=progressbar, aria-valuenow de 0 a 100); bajo el 100 % se vuelve a consultar cada 15 s.",
+          "condicion": "paso activación, con el estado del grafo disponible"
+        },
+        {
+          "testid": "onboarding.grafo.detalle",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Fase, definiciones y documentos del grafo, y la fecha de actualización si la hay.",
+          "condicion": "paso activación, con el estado del grafo disponible"
+        },
+        {
+          "testid": "onboarding.activacion.pendientes",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Pasos obligatorios que faltan para encender la fábrica (repositorio y mapa de ramas); describe al botón de encender.",
+          "condicion": "paso activación, owner, fábrica apagada y con pasos obligatorios sin hacer"
+        },
+        {
+          "testid": "onboarding.activacion.ir",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Lleva al paso que falta, con el foco en su título; se repite por paso pendiente.",
+          "condicion": "dentro de onboarding.activacion.pendientes",
+          "repetido": true
+        },
+        {
+          "testid": "onboarding.activacion.encender",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre la confirmación para encender la fábrica. Con pasos pendientes lleva aria-disabled=true y no abre nada.",
+          "condicion": "paso activación, owner y fábrica apagada"
+        },
+        {
+          "testid": "onboarding.activacion.solo-owner",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Aviso de que solo el owner puede encender la fábrica.",
+          "condicion": "paso activación, admin y fábrica apagada"
+        },
+        {
+          "testid": "onboarding.activacion.resultado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Región role=status: vacía y oculta; tras encender dice cuántas líneas de producción se activaron.",
+          "condicion": "paso activación"
+        },
+        {
+          "testid": "onboarding.activacion.tablero",
+          "tipo": "link",
+          "accion": "click",
+          "descripcion": "Lleva al tablero; recibe el foco al encender la fábrica.",
+          "condicion": "paso activación, fábrica activa"
+        },
+        {
+          "testid": "onboarding.encendido.dialogo",
+          "tipo": "modal",
+          "accion": "verificar",
+          "descripcion": "Confirmación para encender la fábrica (role=dialog): avisa que se crean las líneas y queda en auditoría; Escape lo cierra salvo mientras se enciende.",
+          "condicion": "después de onboarding.activacion.encender"
+        },
+        {
+          "testid": "onboarding.encendido.cancelar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Cierra la confirmación sin encender.",
+          "condicion": "después de onboarding.activacion.encender"
+        },
+        {
+          "testid": "onboarding.encendido.confirmar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Enciende la fábrica (POST /onboarding/complete); un error (p. ej. ONBOARDING_INCOMPLETO) queda en el diálogo.",
+          "condicion": "después de onboarding.activacion.encender"
+        },
+        {
+          "testid": "onboarding.formulario.mostrar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Muestra u oculta lo escrito en un campo secreto (aria-pressed, aria-controls al campo); se repite por secreto. Al guardar se vuelve a ocultar.",
+          "condicion": "después de onboarding.formulario.abrir o onboarding.conexiones.rotar",
+          "repetido": true
+        },
+        {
+          "testid": "onboarding.conexiones.rotar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Abre el formulario de bóveda para rotar las credenciales (aria-label con el proveedor); al cerrarlo el foco vuelve aquí.",
+          "condicion": "pasos repositorio y herramientas, owner y admin",
+          "repetido": true
+        }
+      ]
+    },
+    {
+      "vista": "conexiones",
+      "ruta": "/conexiones",
+      "roles": [
+        "owner",
+        "admin"
+      ],
+      "descripcion": "Conexiones por categoría, prueba de conexión y encendido de la fábrica.",
+      "selectores": [
+        {
+          "testid": "conexiones.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "conexiones.cabecera.encender",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Enciende la fábrica y muestra cuántas líneas se activaron en conexiones.avisos.mensaje.",
+          "condicion": "solo owner y si la fábrica no está activa"
+        },
+        {
+          "testid": "conexiones.avisos.mensaje",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Resultado de la última prueba de conexión o del encendido.",
+          "condicion": "después de probar o encender"
+        },
+        {
+          "testid": "conexiones.categorias.repositorio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Tarjeta de la categoría «repositorio»."
+        },
+        {
+          "testid": "conexiones.categorias.tickets",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Tarjeta de la categoría «tickets»."
+        },
+        {
+          "testid": "conexiones.categorias.cicd",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Tarjeta de la categoría «cicd»."
+        },
+        {
+          "testid": "conexiones.categorias.database",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Tarjeta de la categoría «database»."
+        },
+        {
+          "testid": "conexiones.lista.vacio",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "«Sin conexiones en esta categoría», dentro de la categoría. Componente <EstadoVacio> (KC-PT-09-4): título y explicación.",
+          "condicion": "categoría sin conexiones",
+          "repetido": true
+        },
+        {
+          "testid": "conexiones.lista.fila",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Conexión: proveedor, nombre y fecha del último test.",
+          "repetido": true
+        },
+        {
+          "testid": "conexiones.lista.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Estado de la conexión (conectada u otro).",
+          "repetido": true
+        },
+        {
+          "testid": "conexiones.lista.probar",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Prueba la conexión y muestra el resultado en conexiones.avisos.mensaje.",
+          "condicion": "owner o admin",
+          "repetido": true
+        },
+        {
+          "testid": "conexiones.ramas.feature",
+          "tipo": "input",
+          "accion": "verificar",
+          "descripcion": "Rama de features (solo lectura).",
+          "condicion": "si la organización tiene mapa de ramas"
+        },
+        {
+          "testid": "conexiones.ramas.staging",
+          "tipo": "input",
+          "accion": "verificar",
+          "descripcion": "Rama de staging (solo lectura).",
+          "condicion": "si la organización tiene mapa de ramas"
+        },
+        {
+          "testid": "conexiones.ramas.produccion",
+          "tipo": "input",
+          "accion": "verificar",
+          "descripcion": "Rama de producción (solo lectura).",
+          "condicion": "si la organización tiene mapa de ramas"
+        }
+      ]
+    },
+    {
+      "vista": "modelos-ia",
+      "ruta": "/modelos",
+      "roles": [
+        "owner",
+        "admin",
+        "architect"
+      ],
+      "descripcion": "Tiers de modelos y asignación por paso del pipeline.",
+      "selectores": [
+        {
+          "testid": "modelos-ia.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "modelos-ia.tiers.tarjeta",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Tier de modelo (flash, pro, fable) con su modelo y perfil.",
+          "repetido": true
+        },
+        {
+          "testid": "modelos-ia.politica.texto",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Política de escalado entre tiers."
+        },
+        {
+          "testid": "modelos-ia.asignaciones.tabla",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Asignación de modelo por paso del pipeline."
+        },
+        {
+          "testid": "modelos-ia.asignaciones.fila",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Paso con su etapa, tier, modelo y si es escalable.",
+          "repetido": true
+        },
+        {
+          "testid": "modelos-ia.asignaciones.vacio",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Fila de estado vacío: no hay asignaciones de pasos a tiers. Componente <EstadoVacio> (KC-PT-09-4): título y explicación.",
+          "condicion": "si no hay asignaciones"
+        }
+      ]
+    },
+    {
+      "vista": "consumo",
+      "ruta": "/consumo",
+      "roles": [
+        "owner",
+        "admin",
+        "architect",
+        "member"
+      ],
+      "descripcion": "Cuota de LOC del ciclo, consumo por ticket y solicitud de upgrade. Es la única vista disponible con la suscripción suspendida.",
+      "selectores": [
+        {
+          "testid": "consumo.vista.raiz",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Contenedor de la vista: indica que la vista cargó (también si muestra un error)."
+        },
+        {
+          "testid": "consumo.cabecera.plan",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Plan actual."
+        },
+        {
+          "testid": "consumo.cabecera.upgrade",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Solicita el upgrade del plan y muestra la respuesta en consumo.avisos.mensaje.",
+          "condicion": "owner o admin (también con la suscripción suspendida)"
+        },
+        {
+          "testid": "consumo.avisos.mensaje",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Respuesta de la solicitud de upgrade.",
+          "condicion": "después de solicitar el upgrade"
+        },
+        {
+          "testid": "consumo.kpis.consumidas",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "KPI: LOC consumidas en el ciclo."
+        },
+        {
+          "testid": "consumo.kpis.restantes",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "KPI: LOC restantes («∞» si el plan no tiene límite)."
+        },
+        {
+          "testid": "consumo.kpis.umbral",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "KPI: umbral de la cuota (normal, aviso al 80 % o agotado)."
+        },
+        {
+          "testid": "consumo.kpis.tickets",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "KPI: tickets cerrados + en proceso."
+        },
+        {
+          "testid": "consumo.kpis.tiempo-e2e",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Tiempo de fábrica del ciclo: mediana del tiempo e2e de los tickets que llegaron a producción, con cuántos son (KC-PT-09-2). «—» si ninguno cerró."
+        },
+        {
+          "testid": "consumo.cuota.barra",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Barra de cuota: el ancho es el % consumido y el color depende del umbral."
+        },
+        {
+          "testid": "consumo.tickets.tabla",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Consumo por ticket del ciclo."
+        },
+        {
+          "testid": "consumo.tickets.orden-loc",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Ordena por LOC netas: primero de mayor a menor, otro clic invierte. El encabezado lleva aria-sort y el orden queda en la URL (?orden=-loc_netas); vuelve a la página 1."
+        },
+        {
+          "testid": "consumo.tickets.orden-tokens",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Ordena por tokens: primero de mayor a menor, otro clic invierte. El encabezado lleva aria-sort y el orden queda en la URL (?orden=-tokens); vuelve a la página 1."
+        },
+        {
+          "testid": "consumo.tickets.orden-tiempo",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Ordena por tiempo e2e (de la creación al cierre, o hasta ahora si sigue en curso): primero de mayor a menor, otro clic invierte. El encabezado lleva aria-sort y el orden queda en la URL (?orden=-tiempo_e2e); vuelve a la página 1."
+        },
+        {
+          "testid": "consumo.tickets.fila",
+          "tipo": "table",
+          "accion": "click",
+          "descripcion": "Ticket con sus LOC y tokens; abre su detalle.",
+          "repetido": true
+        },
+        {
+          "testid": "consumo.tickets.vacio",
+          "tipo": "table",
+          "accion": "verificar",
+          "descripcion": "Fila de estado vacío: ningún ticket consumió en el ciclo. Componente <EstadoVacio> (KC-PT-09-4): título y explicación.",
+          "condicion": "si no hay consumo por ticket en el ciclo"
+        },
+        {
+          "testid": "consumo.paginacion.contenedor",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Paginación del listado.",
+          "condicion": "solo si hay más de una página"
+        },
+        {
+          "testid": "consumo.paginacion.anterior",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Va a la página anterior.",
+          "condicion": "deshabilitado en la página 1"
+        },
+        {
+          "testid": "consumo.paginacion.estado",
+          "tipo": "card",
+          "accion": "verificar",
+          "descripcion": "Texto «Página N de M»."
+        },
+        {
+          "testid": "consumo.paginacion.siguiente",
+          "tipo": "button",
+          "accion": "click",
+          "descripcion": "Va a la página siguiente; la página queda en la URL (?page=N).",
+          "condicion": "deshabilitado en la última página"
+        }
+      ]
+    }
+  ]
+}
